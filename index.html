@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Jump Game by-Rishabh</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        #gameCanvas {
+            width: 600px;
+            height: 200px;
+            border-bottom: 2px solid #555;
+            background-color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        #player {
+            width: 50px;
+            height: 50px;
+            background-color: #3498db;
+            position: absolute;
+            bottom: 0;
+            left: 50px;
+        }
+        #obstacle {
+            width: 20px;
+            height: 40px;
+            background-color: #e74c3c;
+            position: absolute;
+            bottom: 0;
+            right: -20px;
+        }
+        .animate-jump {
+            animation: jump 0.5s linear;
+        }
+        .animate-obstacle {
+            animation: move 1.5s infinite linear;
+        }
+        @keyframes jump {
+            0% { bottom: 0; }
+            30% { bottom: 100px; }
+            70% { bottom: 100px; }
+            100% { bottom: 0; }
+        }
+        @keyframes move {
+            0% { right: -20px; }
+            100% { right: 100%; }
+        }
+    </style>
+</head>
+<body onclick="jump()">
+
+    <div>
+        <h2 style="text-align: center;">Click to Jump!</h2>
+        <div id="gameCanvas">
+            <div id="player"></div>
+            <div id="obstacle" class="animate-obstacle"></div>
+        </div>
+        <p id="score" style="text-align: center;">Score: 0</p>
+    </div>
+
+    <script>
+        const player = document.getElementById("player");
+        const obstacle = document.getElementById("obstacle");
+        const scoreElement = document.getElementById("score");
+        let score = 0;
+
+        function jump() {
+            if (!player.classList.contains("animate-jump")) {
+                player.classList.add("animate-jump");
+                setTimeout(() => {
+                    player.classList.remove("animate-jump");
+                }, 500);
+            }
+        }
+
+        // Collision Detection Logic
+        let checkDead = setInterval(function() {
+            let playerTop = parseInt(window.getComputedStyle(player).getPropertyValue("top"));
+            let obstacleLeft = parseInt(window.getComputedStyle(obstacle).getPropertyValue("left"));
+
+            // If obstacle is between 0 and 50px (player's width) and player is not high enough
+            if (obstacleLeft < 90 && obstacleLeft > 50 && playerTop >= 150) {
+                obstacle.style.animation = "none";
+                obstacle.style.display = "none";
+                alert("Game Over! Score: " + Math.floor(score/10));
+                location.reload(); // Restarts the game
+            } else {
+                score++;
+                scoreElement.innerHTML = "Score: " + Math.floor(score/10);
+            }
+        }, 10);
+    </script>
+</body>
+</html>
